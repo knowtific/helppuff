@@ -20,6 +20,9 @@ never needs you to change anything. Upgrade with
 - **Llama 3.1 8B Fast neuron rate lookup.** Fixed the model ID in the neuron
   pricing table from `@cf/meta/llama-3.1-8b-instruct-fp8-fast` to Cloudflare's
   actual Workers AI ID `@cf/meta/llama-3.1-8b-instruct-fast`.
+- **Saving Chat, Appearance, Leads or Advanced settings no longer overwrites
+  Live chat, Bookings or auto-summary settings** with a stale copy loaded
+  before another tab changed them.
 
 ## [0.10.2] - 2026-11-17
 

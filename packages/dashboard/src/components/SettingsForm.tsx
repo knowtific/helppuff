@@ -207,9 +207,9 @@ export function SettingsForm({ knowledge, section }: { knowledge: boolean; secti
     setBusy(true);
     setError(null);
     try {
-      // Behaviour belongs to the Instructions page, the home screen (and its questions) to
-      // Settings → Home screen: a stale copy here must not overwrite them.
-      const { behaviour: _behaviour, home: _home, starterQuestions: _questions, ...settings } = draft;
+      // Sections with their own settings pages (Instructions, Home screen, Live chat, Bookings, Prompt):
+      // a stale copy here must not overwrite them.
+      const { behaviour: _behaviour, home: _home, starterQuestions: _questions, live: _live, bookings: _bookings, autoSummary: _autoSummary, ...settings } = draft;
       const result = await api<SettingsView>('/settings', {
         method: 'PUT',
         json: { settings },
