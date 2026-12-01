@@ -8,6 +8,6 @@
   "exports": { ".": "./src/index.ts" },
   "scripts": { "typecheck": "tsc --noEmit" },
   "dependencies": {
-    "node-html-parser": "^9.0.4"
+    "node-html-parser": "^9.0.7"
   }
 }

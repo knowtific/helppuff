@@ -8,6 +8,19 @@ never needs you to change anything. Upgrade with
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-01
+
+### Fixed
+
+- **Security and maintenance dependency updates.** Updated `hono` (`4.13.23`),
+  `wrangler` (`4.169.1`), `node-html-parser`, `react`, `lucide-react`,
+  `@clack/prompts` and build/test tooling within their current major versions
+  to pick up security patches (including Hono, `undici`, `sharp`, Vite 7 and
+  `shell-quote`).
+- **Llama 3.1 8B Fast neuron rate lookup.** Fixed the model ID in the neuron
+  pricing table from `@cf/meta/llama-3.1-8b-instruct-fp8-fast` to Cloudflare's
+  actual Workers AI ID `@cf/meta/llama-3.1-8b-instruct-fast`.
+
 ## [0.10.2] - 2026-11-17
 
 ### Added
