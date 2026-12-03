@@ -8,6 +8,23 @@ never needs you to change anything. Upgrade with
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-01
+
+### Fixed
+
+- **Security and maintenance dependency updates.** Updated `hono` (`4.13.23`),
+  `wrangler` (`4.169.1`), `node-html-parser`, `react`, `lucide-react`,
+  `@clack/prompts` and build/test tooling within their current major versions
+  to pick up security patches (including Hono, `undici`, `sharp`, Vite 7 and
+  `shell-quote`).
+- **Llama 3.1 8B Fast neuron rate lookup.** The neuron pricing table now
+  knows the model as `@cf/meta/llama-3.1-8b-instruct-fast` as well as
+  `@cf/meta/llama-3.1-8b-instruct-fp8-fast` (the name on Cloudflare's pricing
+  page), so its cost no longer falls back to the pessimistic default rate.
+- **Saving Chat, Appearance, Leads or Advanced settings no longer overwrites
+  Live chat, Bookings or auto-summary settings** with a stale copy loaded
+  before another tab changed them.
+
 ## [0.10.2] - 2026-11-17
 
 ### Added

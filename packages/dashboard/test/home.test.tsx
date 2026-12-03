@@ -111,8 +111,11 @@ describe('Settings → Home screen', () => {
 });
 
 describe('Settings → Chat', () => {
-  it('never saves the home screen or its questions (they belong to Home screen)', async () => {
-    const calls = fakeApi({ 'GET /settings': view(), 'PUT /settings': view() });
+  it('never saves sections that belong to other settings pages', async () => {
+    const withOthers = view({
+      settings: { ...SETTINGS, autoSummary: true, live: { enabled: true }, bookings: { mode: 'off' } } as unknown as Settings,
+    });
+    const calls = fakeApi({ 'GET /settings': withOthers, 'PUT /settings': withOthers });
     const page = await mount(<SettingsForm section="chat" knowledge />);
     await type(page.querySelector('textarea'), 'Welcome!');
     await click(button(page, /Save/));
@@ -120,6 +123,10 @@ describe('Settings → Chat', () => {
     expect(settings['welcomeMessage']).toBe('Welcome!');
     expect(settings).not.toHaveProperty('home');
     expect(settings).not.toHaveProperty('starterQuestions');
+    expect(settings).not.toHaveProperty('behaviour');
+    expect(settings).not.toHaveProperty('live');
+    expect(settings).not.toHaveProperty('bookings');
+    expect(settings).not.toHaveProperty('autoSummary');
   });
 });
 

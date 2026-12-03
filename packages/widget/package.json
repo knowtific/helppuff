@@ -12,14 +12,14 @@
     "build:playground": "node scripts/build-playground.mjs"
   },
   "dependencies": {
-    "preact": "^10.27.0"
+    "preact": "^10.29.8"
   },
   "devDependencies": {
     "@helppuff/connector-echo": "workspace:*",
     "@helppuff/connector-types": "workspace:*",
     "@helppuff/protocol": "workspace:*",
-    "typescript": "^5.9.2",
-    "vite": "^7.1.0"
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
   },
   "sideEffects": false
 }

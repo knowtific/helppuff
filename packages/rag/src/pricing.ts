@@ -24,6 +24,9 @@ export const NEURON_RATES: Record<string, Rate> = {
   '@cf/qwen/qwen3.8-27b': { input: 40_909, output: 290_909 },
   '@cf/meta/llama-4-scout-17b-16e-instruct': { input: 24_545, output: 77_273 },
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast': { input: 26_668, output: 204_805 },
+  // Cloudflare's pricing page names this model ...-fp8-fast; it has also gone by ...-instruct-fast.
+  // Both spellings get the same rate, so the lookup never falls back to the pessimistic default.
+  '@cf/meta/llama-3.1-8b-instruct-fast': { input: 4_119, output: 34_868 },
   '@cf/meta/llama-3.1-8b-instruct-fp8-fast': { input: 4_119, output: 34_868 },
   '@cf/mistralai/mistral-small-3.1-24b-instruct': { input: 31_876, output: 50_488 },
   '@cf/deepseek-ai/deepseek-v4.1-flash-1017': { input: 27_273, output: 109_091 },

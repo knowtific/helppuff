@@ -43,11 +43,11 @@ async function signIn(browser: Browser, who: { email: string; password: string }
   return page;
 }
 
-async function visitor(browser: Browser): Promise<Page> {
+async function visitor(browser: Browser, lead: Record<string, string> = {}): Promise<Page> {
   const page = await (await browser.newContext()).newPage();
   await page.goto(`http://localhost:5173/fixtures/live.html?api=${WORKER}`);
   await openWidget(page);
-  await startConversation(page);
+  await startConversation(page, lead);
   return page;
 }
 
@@ -68,14 +68,16 @@ test('a visitor is handed to the team, answered, and handed back to the assistan
   await expect(team.getByRole('switch', { name: 'Available for live chats' })).toHaveAttribute('aria-checked', 'true');
   await expect(team.getByText('You get new live chats')).toBeVisible();
 
-  const page = await visitor(browser);
+  // A visitor with a name of their own, so a retry never opens an earlier test's waiting chat.
+  const name = `Sam ${Date.now()}`;
+  const page = await visitor(browser, { name });
   await personButton(page).click();
   await expect(thread(page)).toContainText('Connecting you with someone from the team');
   await expect(personButton(page)).toHaveCount(0);
 
   // The team sees it waiting, on the menu and in the list, without reloading.
   await expect(team.getByLabel(/live chats waiting/)).toBeVisible();
-  const waiting = team.locator('a', { hasText: /Waiting/ }).first();
+  const waiting = team.locator('a', { hasText: /Waiting/ }).filter({ hasText: name }).first();
   await expect(waiting).toBeVisible();
   await waiting.click();
   await team.getByRole('button', { name: 'Take chat' }).click();
