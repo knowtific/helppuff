@@ -17,9 +17,10 @@ never needs you to change anything. Upgrade with
   `@clack/prompts` and build/test tooling within their current major versions
   to pick up security patches (including Hono, `undici`, `sharp`, Vite 7 and
   `shell-quote`).
-- **Llama 3.1 8B Fast neuron rate lookup.** Fixed the model ID in the neuron
-  pricing table from `@cf/meta/llama-3.1-8b-instruct-fp8-fast` to Cloudflare's
-  actual Workers AI ID `@cf/meta/llama-3.1-8b-instruct-fast`.
+- **Llama 3.1 8B Fast neuron rate lookup.** The neuron pricing table now
+  knows the model as `@cf/meta/llama-3.1-8b-instruct-fast` as well as
+  `@cf/meta/llama-3.1-8b-instruct-fp8-fast` (the name on Cloudflare's pricing
+  page), so its cost no longer falls back to the pessimistic default rate.
 - **Saving Chat, Appearance, Leads or Advanced settings no longer overwrites
   Live chat, Bookings or auto-summary settings** with a stale copy loaded
   before another tab changed them.
