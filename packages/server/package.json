@@ -28,7 +28,7 @@
     "@helppuff/rag": "workspace:*",
     "@helppuff/sink-types": "workspace:*",
     "@helppuff/sink-webhook": "workspace:*",
-    "hono": "^4.13.23",
+    "hono": "^4.13.26",
     "zod": "^3.25.76"
   },
   "devDependencies": {
